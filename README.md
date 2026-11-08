@@ -1,5 +1,4 @@
-
-Mihver Kafe Veri Analizi Projesi
+Kafe Veri Analizi Projesi
 
 Bu projede, bir kafenin satış ve operasyon verilerini SQL kullanarak inceledim ve işletme kararlarına nasıl katkı sağlayabileceğimi gösteren sorgular hazırladım.
 
@@ -16,7 +15,7 @@ Eğitim serisindeki verileri direkt kullanmak yerine, projenin başında veri ka
 
 Eğitim Serisine Ek Olarak Neler Yaptım? 
 
-Projeyi sadece izleyerek kopyalamak yerine, işletme mantığına göre kendimden şu ileri düzey analiz senaryolarını ve SQL tekniklerini ekledim:
+ işletme mantığına göre kendimden şu ileri düzey analiz senaryolarını ve SQL tekniklerini ekledim:
 • Gelişmiş Ciro Hesaplama: Ham brüt cironun yanına, tablolardaki indirim oranlarını anlık olarak detay tablosuna yansıtarak ve ISNULL kontrolleriyle NULL değerleri sıfırlayarak gerçek net ciroyu hesaplayan sorguyu yazdım.
 • Performans Odaklı Sorgular: Klasik UNION kullanımı yerine, arka planda gereksiz sıralama yükü getirmeyen ve büyük veride performansı artıran UNION ALL yapısını tercih ettim.
 • Veri Tabanı Hatalarını Ayıklama: Şemadaki tablolar arasında doğrudan ilişkisel bağı olmayan yerleri (Urunler ve Hammaddeler arasındaki mantık hatası gibi) fark edip, sorguları hammadde tablosunun kendi dinamiklerine göre baştan düzenledim.

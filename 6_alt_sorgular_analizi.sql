@@ -11,14 +11,14 @@ WHERE MusteriID NOT IN (
 );
 
 
--- 2. ADIM: Sepet ve Ürün Çeşitliliği Analizi (FROM İçinde Sanal Tablo)
-SELECT sanalTablo.SiparisID, sanalTablo.[TOPLAM URUN ÇEŞİTİ]
+-- -- 2. ADIM: Sepet ve Ürün Çeşitliliği Analizi (FROM İçinde Sanal Tablo)
+SELECT sanalTablo.SiparisID, sanalTablo.[TOPLAM URUN SATIRI]
 FROM (
-    SELECT SiparisID, COUNT(UrunID) AS [TOPLAM URUN ÇEŞİTİ]
+    SELECT SiparisID, COUNT(UrunID) AS [TOPLAM URUN SATIRI]
     FROM dbo.SiparisDetay
     GROUP BY SiparisID
 ) AS sanalTablo				
-WHERE sanalTablo.[TOPLAM URUN ÇEŞİTİ] > 5;
+WHERE sanalTablo.[TOPLAM URUN SATIRI] > 5;
 
 
 -- 3. ADIM: Sipariş İçi Seviye Analizi (Correlated Subquery - Örnek 1)

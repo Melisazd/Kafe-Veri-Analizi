@@ -13,7 +13,7 @@ FROM Tedarikciler
 WHERE Telefon IS NOT NULL 
   AND Mail IS NULL;
 
--- Senaryo B: Belirli limitler dahilindeki kritik stok seviyesine sahip hammaddeleri bulma
+-- Senaryo B: Minimum stok miktarı 50 ile 200 arasında olan hammaddeleri listeleme
 SELECT 
     HammaddeAdi, 
     Birim, 
@@ -59,7 +59,7 @@ WHERE AyrilmaTarihi IS NULL
 GROUP BY Pozisyon
 HAVING SUM(Maas) > 30000;
 
--- Senaryo B: Menüdeki kategorilerin fiyat performans analizi
+-- Senaryo B: Menü kategorilerine göre ortalama ürün fiyatlarının analizi
 SELECT 
     Kategori, 
     COUNT(*) AS [Kategorideki Ürün Sayısı],

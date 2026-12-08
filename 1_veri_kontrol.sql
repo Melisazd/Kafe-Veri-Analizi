@@ -19,3 +19,9 @@ FROM Siparisler;
 -- ciro hesaplamadan önce kontrol ettim.
 SELECT COUNT(*) AS hatali_adet_fiyat FROM SiparisDetay
 WHERE Adet <= 0 OR BirimFiyat <= 0;
+
+-- Sipariş detaylarında eksik adet veya fiyat kontrolü
+SELECT
+    SUM(CASE WHEN Adet IS NULL THEN 1 ELSE 0 END) AS bos_adet,
+    SUM(CASE WHEN BirimFiyat IS NULL THEN 1 ELSE 0 END) AS bos_birim_fiyat
+FROM SiparisDetay;

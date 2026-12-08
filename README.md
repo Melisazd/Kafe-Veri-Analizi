@@ -41,7 +41,7 @@ Personel verileri kullanılarak temel iş gücü ve maaş maliyeti analizleri ge
 - Belirli bütçe eşiklerinin üzerindeki pozisyonlar filtrelendi.
 - Maaş aralıklarına göre koşullu sınıflandırma yapıldı.
 
-### 4. Müşteri ve CRM Analizi
+### 4. Müşteri, sipariş ve ürün verilerinin ilişkili tablolar üzerinden birleştirilmesi
 
 Müşteri ve sipariş verileri birlikte değerlendirilerek:
 
@@ -96,7 +96,7 @@ Stok ve tedarik süreçlerini incelemek amacıyla:
 | Dosya | İçerik |
 |---|---|
 | `0_veritabanı_kurulum.sql` | Veritabanı kurulumu ve veri yapısı |
-| `1_veri_temizligi_ve_kontrol.sql` | Veri kalitesi kontrolleri |
+| `1_veri_kontrol.sql` | Veri kalitesi kontrolleri |
 | `2_ciro_analizi.sql` | Brüt ve net ciro hesaplamaları |
 | `3_Temel_sorgular_sql` | Filtreleme, gruplama ve temel metrikler |
 | `4_join_sorgular_sql` | Çoklu tablo birleştirmeleri |

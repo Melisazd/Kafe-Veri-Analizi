@@ -1,24 +1,55 @@
-Kafe Veri Analizi Projesi
+# Cafe Sales Data Analysis | SQL Server
 
-Bu projede, bir kafenin satış ve operasyon verilerini SQL kullanarak inceledim ve işletme kararlarına nasıl katkı sağlayabileceğimi gösteren sorgular hazırladım.
+## Project Overview
 
-Veri Kaynağı
+This project focuses on analyzing a cafe's sales and operational data using Microsoft SQL Server.
 
-Projede kullandığım temel veri tabanı şeması ve ham veriler, Salih Hocaoğlu'nun (EXCEL 751) hazırladığı "Mıhver Projesi" eğitim serisinden alınmıştır. Kendisine bu güzel kaynak için teşekkür ederim.
+The goal is to examine data quality, calculate revenue, explore relationships between business entities, and perform sales analysis using SQL.
 
-Benim Yaptığım Çalışmalar & Veri Temizliği
+## Dataset
 
-Eğitim serisindeki verileri direkt kullanmak yerine, projenin başında veri kalitesinden emin olmak için şu kontrolleri kendim yaptım:
-• Veri Adeti Kontrolü: Sistemde ne kadar veri olduğunu ve tabloların birbirine doğru bağlanıp bağlanmadığını test ettim.
-• Eksik Veri Taraması (NULL): Analizleri hatalı etkilememesi için kritik sütunlarda boş bırakılmış satır olup olmadığını SQL sorgularıyla denetledim.
-• Mantık Hataları Ayıklama: Finansal raporları bozabilecek hatalı girişleri (sıfır veya eksi değerdeki adet ve fiyatlar gibi) tek tek kontrol edip temizledim.
+The project uses a relational cafe database containing information about customers, employees, products, orders, order details, and raw materials.
 
-Eğitim Serisine Ek Olarak Neler Yaptım? 
+The original database structure and sample data were obtained from the Mıhver Project educational series by Salih Hocaoğlu. Additional analysis scenarios and queries were developed as part of this project.
 
- işletme mantığına göre kendimden şu ileri düzey analiz senaryolarını ve SQL tekniklerini ekledim:
-• Gelişmiş Ciro Hesaplama: Ham brüt cironun yanına, tablolardaki indirim oranlarını anlık olarak detay tablosuna yansıtarak ve ISNULL kontrolleriyle NULL değerleri sıfırlayarak gerçek net ciroyu hesaplayan sorguyu yazdım.
-• Performans Odaklı Sorgular: Klasik UNION kullanımı yerine, arka planda gereksiz sıralama yükü getirmeyen ve büyük veride performansı artıran UNION ALL yapısını tercih ettim.
-• Veri Tabanı Hatalarını Ayıklama: Şemadaki tablolar arasında doğrudan ilişkisel bağı olmayan yerleri (Urunler ve Hammaddeler arasındaki mantık hatası gibi) fark edip, sorguları hammadde tablosunun kendi dinamiklerine göre baştan düzenledim.
-• İç İçe ve İlişkili Alt Sorgular (Correlated Subqueries): Statik filtrelerin yetersiz kaldığı durumlar için, menüdeki her ürünün fiyatını kendi kategorisinin ortalamasıyla kıyaslayan ve sepetteki ürün adetlerini sipariş bazlı ortalamalarla eşleştiren dinamik yapılar kurdum.
-• LAG ve Window Functions ile Trend Analizi: Satır detayını kaybetmeden zamansal sıralama yaptım. Bir siparişin net tutarını bir önceki siparişin tutarıyla yan yana getirerek kafenin anlık satış momentumunu ölçecek bir yapı tasarladım.
-• Konsolide Nakit Akış Raporu: Tamamen farklı tablolarda duran sipariş indirimlerini (yüzdelik oranı ciro üzerinden TL'ye çevirerek) ve hammadde harcamalarını kolon sayılarını eşitleyerek tek bir nakit akış raporu altında alt alta birleştirdim.
+## Analysis Scope
+
+The project covers the following areas:
+
+- **Data Quality Assessment:** Checking record counts, missing values, and invalid quantities or prices.
+- **Revenue Analysis:** Calculating gross and net revenue while accounting for order discounts.
+- **Basic SQL Queries:** Filtering, sorting, aggregation, and grouping.
+- **JOIN Operations:** Combining related tables to analyze business data.
+- **Subqueries:** Comparing product prices and order quantities against relevant averages.
+- **Window Functions:** Using ROW_NUMBER and LAG for ranking and sales trend analysis.
+- **Set Operations:** Combining financial records using UNION ALL.
+
+## SQL Concepts & Techniques
+
+| Area | Techniques |
+|---|---|
+| Data Quality | COUNT, CASE WHEN, IS NULL |
+| Aggregation | SUM, AVG, GROUP BY |
+| Joins | INNER JOIN |
+| Conditional Logic | CASE WHEN |
+| Subqueries | Nested and Correlated Subqueries |
+| Window Functions | ROW_NUMBER, LAG |
+| Set Operations | UNION ALL |
+| Data Handling | ISNULL, CAST |
+
+## Repository Structure
+
+The SQL scripts are organized by analysis stage, starting with database setup and data quality checks, followed by revenue analysis and more advanced SQL queries.
+
+## Key Takeaways
+
+This project provided practical experience in working with relational databases, investigating data quality, calculating business metrics, and writing SQL queries for different analytical scenarios.
+
+## Tools
+
+- Microsoft SQL Server
+- SQL
+
+## Data Source & Acknowledgement
+
+The original database structure and sample data are credited to Salih Hocaoğlu's Mıhver Project educational series. The additional analytical queries and project documentation are my own work.

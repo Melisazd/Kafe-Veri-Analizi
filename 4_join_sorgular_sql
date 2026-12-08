@@ -15,7 +15,7 @@ FROM SiparisDetay AS sd
 INNER JOIN Urunler AS u ON sd.UrunID = u.UrunID;
 
 
-2. CRM VE MÜŞTERİ SATIŞ DETAYLARI (ÜÇLÜ ZİNCİRLEME BİRLEŞTİRME)
+2.Müşteri ve Satış Detaylarının Birleştirilmesi
 -- Senaryo: Hangi müşterinin, hangi üründen, kaç adet sipariş verdiğini tek bir raporda özetleme.
 SELECT 
     m.Ad AS [Müşteri Adı],

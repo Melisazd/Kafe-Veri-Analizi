@@ -16,6 +16,6 @@ SELECT
 FROM Siparisler;
 
 -- yanlışlıkla girilen 0 veya eksi değer var mı?
--- ciro hesaplamadan önce kontrol şart
+-- ciro hesaplamadan önce kontrol ettim.
 SELECT COUNT(*) AS hatali_adet_fiyat FROM SiparisDetay
 WHERE Adet <= 0 OR BirimFiyat <= 0;

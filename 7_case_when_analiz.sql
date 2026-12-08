@@ -1,7 +1,7 @@
 -- BÖLÜM 3: CASE WHEN (ŞARTLI MANTIK VE SEGMENTASYON) İLE ANALİZ 
 
 SENARYO 1: Hammadde Stok Durum Analizi (Tek Tablo Üzerinde CASE WHEN ve Segmentasyon)
--- Bağımsız hammadde tablosu üzerinden kritik stok durumlarının etiketlenmesi
+-- Minimum stok miktarına göre hammaddelerin seviyelere ayrılması
 
 SELECT 
     HammaddeID,
@@ -15,7 +15,7 @@ SELECT
 FROM dbo.Hammaddeler;
 
 
-SENARYO 2: Personel Maaş ve Kıdem Analizi (Tek Tablo Üzerinde CASE WHEN)
+SENARYO 2: Personel Maaş Aralığına Göre Sınıflandırma
 -- Mevcut personel maaş skalasına göre unvan ve segmentasyon analizi
 
 SELECT 

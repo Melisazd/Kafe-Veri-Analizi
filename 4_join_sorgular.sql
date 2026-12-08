@@ -28,7 +28,7 @@ INNER JOIN SiparisDetay AS sd ON s.SiparisID = sd.SiparisID
 INNER JOIN Urunler AS u ON sd.UrunID = u.UrunID;
 
 
- 3. FİNANS VE GİDER ANALİZİ (LOOKUP MATCHING)
+ 3. FİNANS VE GİDER ANALİZİ 
 -- Senaryo: Kasadan çıkan genel giderlerin hangi maliyet kalemine ait olduğunu 
 -- isimleriyle listeleme ve en yüksek harcamaya göre sıralama.
 SELECT 
@@ -41,7 +41,7 @@ INNER JOIN MaliyetKalemleri AS mk ON m.MaliyetKalemiID = mk.MaliyetKalemiID
 ORDER BY m.Tutar DESC;
 
 
-4. DEPO VE SATIN ALMA PERFORMANSI
+4. HAMMADDE ALIŞ VE TEDARİKÇİ ANALİZİ
 -- Senaryo: Satın alınan hammaddelerin miktarlarını, birim fiyatlarını ve hangi 
 -- tedarikçi firmadan alındığını en yakın tarihten başlayarak listeleme.
 SELECT 
@@ -54,7 +54,7 @@ INNER JOIN Tedarikciler AS t ON ha.TedarikciID = t.TedarikciID
 ORDER BY ha.Tarih DESC;
 
 
- 5. OPERASYONEL STOK VE ENVENTER ANALİZİ
+ 5. SARF MALZEME ALIŞ ANALİZİ
 -- Senaryo: Satın alınan sarf malzemelerin miktarlarını ve gerçek isimlerini 
 -- eşleştirerek toplam alış maliyetine göre en yüksekten sıralama.
 SELECT 
@@ -66,7 +66,7 @@ INNER JOIN SarfMalzemeler AS sm ON sma.SarfMalzemeID = sm.SarfMalzemeID
 ORDER BY sma.ToplamAlisFiyati DESC;
 
 
- 6. OPERASYON VE MASA VERİMLİLİĞİ
+ 6.SİPARİŞ VE MASA BİLGİLERİNİN BİRLEŞTİRİLMESİ
 -- Senaryo: Alınan siparişlerin numaralarını, hangi masada ve hangi konumda (Bahçe/Teras vb.) 
 -- gerçekleştiğini bulma.
 SELECT 

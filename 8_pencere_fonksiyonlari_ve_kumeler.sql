@@ -8,8 +8,7 @@ SELECT
     ROW_NUMBER() OVER (ORDER BY Fiyat DESC) AS [FiyatSiraNo]
 FROM dbo.Urunler;
 
-
--- SENARYO 2: Sipariş Bazlı Satış Trend Analizi (JOIN + LAG)
+-- SENARYO 2: Sipariş Detayı Bazında Önceki Satır Tutarı Analizi (JOIN + LAG)
 -- Satır bazlı detay korunarak bir önceki sipariş tutarı pencere fonksiyonuyla yanına yazdırılmıştır.
 SELECT 
     s.Tarih,
@@ -23,7 +22,7 @@ FROM dbo.Siparisler AS s
 INNER JOIN dbo.SiparisDetay AS sd ON s.SiparisID = sd.SiparisID;
 
 
--- SENARYO 3: Nakit Akış ve Kasa Çıkış Analizi (UNION ALL)
+--SENARYO 3: Müşteri İndirimi ve Hammadde Alım Tutarlarının Birleştirilmesi (UNION ALL)
 -- Sütun türlerinin (TL cinsinden) ve isimlerinin şemaya göre eşitlenerek birleştirilmesi.
 SELECT 
     s.Tarih AS [IslemTarihi], 
@@ -36,6 +35,6 @@ UNION ALL
 
 SELECT 
     Tarih AS [IslemTarihi], 
-    ToplamAlisFiyati AS [HarcamaTutari], -- Şemadaki doğru sütun adı yazıldı
+    ToplamAlisFiyati AS [IslemTutari], -- Şemadaki doğru sütun adı yazıldı
     N'Hammadde Alımı' AS [IslemTipi]
 FROM dbo.HammaddeAlislari;
